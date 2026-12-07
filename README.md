@@ -64,5 +64,5 @@ The trained checkpoint is saved under `models/checkpoint/`.
 - `ai_logs/` - AI-use log in Markdown and PDF.
 - `decision_memo/` - project decisions and results in Markdown and PDF.
 - `results` - train-test curve and confusion matrix after evaluation performed by me. 
-- `output/` and `reprodcution results/` - generated images, plots, and saved results; reproduction results are excluded from Git.
+- `simulation_outputs/` and `reprodcution results/` - generated images, plots, and saved results; reproduction results are excluded from Git.
 - `Dockerfile` and `requirements*.txt` - container setup and Python dependencies.
