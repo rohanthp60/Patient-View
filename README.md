@@ -40,7 +40,7 @@ Run these commands from the repository root. The first `-O` target has no traili
 
 The [data folder](https://drive.google.com/drive/folders/1d-QCba9hORH1VNlFfdzLMSIr-Gu17iEb?usp=sharing) should contain `train.json` and `test.json`. The [checkpoint folder](https://drive.google.com/drive/folders/1dvfLH1mWuyLehkTG4eAYS5K-Y5pAmRIX?usp=sharing) should contain `multimodal_classifier_final.pt`.
 
-Training data is in `data/train.json`; held-out evaluation data is in `data/test.json`. To train the classifier, run:
+Training data is in `data/train.json`; held-out evaluation data is in `data/test.json`. To train the classifier,n (include `--reproduction` for just producing results):
 
 ```bash
 python -m models.train_multimodal
@@ -63,7 +63,6 @@ The trained checkpoint is saved under `models/checkpoint/`.
 - `notebooks/` - exploratory Jupyter notebooks.
 - `ai_logs/` - AI-use log in Markdown and PDF.
 - `decision_memo/` - project decisions and results in Markdown and PDF.
-- `tests/` - automated tests for simulation, models, data, and rendering.
+- `results` - train-test curve and confusion matrix after evaluation performed by me. 
 - `output/` and `reprodcution results/` - generated images, plots, and saved results; reproduction results are excluded from Git.
-- `task` - original project assignment brief.
 - `Dockerfile` and `requirements*.txt` - container setup and Python dependencies.
