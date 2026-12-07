@@ -11,3 +11,5 @@ task
 /models/checkpoint/
 /reprodcution results/
 /reproduction results/
+/*.pt
+*.pt
