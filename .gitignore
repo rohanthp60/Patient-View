@@ -1,0 +1,13 @@
+/.venv/
+.env
+/.env.*
+!.env.example
+task
+*/__pycache__/*
+/__pycache__/*
+/tests/*
+/data/
+/checkpoints/
+/models/checkpoint/
+/reprodcution results/
+/reproduction results/
