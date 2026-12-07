@@ -15,7 +15,7 @@ streamlit run app.py
 
 The app loads the classifier checkpoint and downloads pretrained language models on first use. Select episode indices to create an image and record markers, then generate a clinical letter and submit the views. You can optionally corrupt a view to explore the predictions.
 
-Clinical letters use local Ollama by default (`llama3.2:3b` at `http://localhost:11434`). Alternatively, choose Groq and set `GROQ_API_KEY` in the environment or a root-level `.env` file. `OLLAMA_BASE_URL` and `OLLAMA_MODEL` can override the Ollama defaults.
+Clinical letters use local Ollama by default (`llama3.2:3b` at `http://localhost:11434`). Copy `.env.example` to `.env` to configure the optional provider settings. To use Groq, set `GROQ_API_KEY`; `GROQ_MODEL`, `OLLAMA_BASE_URL`, and `OLLAMA_MODEL` values in `.env` override the defaults in `llm.py`.
 
 ## Labels and data
 
@@ -27,10 +27,18 @@ The kidney progression, images, measurements, and training examples are simulate
 
 ## Download large assets
 
-The dataset and trained checkpoint are excluded from Git. Replace these placeholders with links to the hosted files:
+The dataset and trained checkpoint are excluded from Git. Download them into the paths expected by the app:
 
-- Data archive (extract into `data/`): [Insert data download link](INSERT_DATA_DOWNLOAD_URL)
-- Model checkpoint (save as `models/checkpoint/multimodal_classifier_final.pt`): [Insert checkpoint download link](INSERT_CHECKPOINT_DOWNLOAD_URL)
+```bash
+python -m pip install gdown
+mkdir -p data models
+gdown --continue --retries 3 "https://drive.google.com/drive/folders/1d-QCba9hORH1VNlFfdzLMSIr-Gu17iEb?usp=sharing" -O data
+gdown --continue --retries 3 "https://drive.google.com/drive/folders/1dvfLH1mWuyLehkTG4eAYS5K-Y5pAmRIX?usp=sharing" -O models/
+```
+
+Run these commands from the repository root. The first `-O` target has no trailing slash, so the data files go directly into `data/`. The second ends with a slash, so `gdown` creates the shared folder as `models/checkpoint/`. `--continue --retries 3` resumes partial files and retries transient failures.
+
+The [data folder](https://drive.google.com/drive/folders/1d-QCba9hORH1VNlFfdzLMSIr-Gu17iEb?usp=sharing) should contain `train.json` and `test.json`. The [checkpoint folder](https://drive.google.com/drive/folders/1dvfLH1mWuyLehkTG4eAYS5K-Y5pAmRIX?usp=sharing) should contain `multimodal_classifier_final.pt`.
 
 Training data is in `data/train.json`; held-out evaluation data is in `data/test.json`. To train the classifier, run:
 
